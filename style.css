@@ -1,0 +1,115 @@
+:root{--night:#1b1c1d;--bark:#a9815c;--amber:#ffb347;--cream:#f6e7cf}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;padding-top:70px!important;display:grid;place-items:center;padding:24px;background:var(--night);color:var(--cream);font-family:"Trebuchet MS",sans-serif;transition:background .6s}
+main{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:48px;width:100%;max-width:960px}
+
+/* Lamp: photo + glow layers */
+.scene{position:relative;width:min(420px,100%);aspect-ratio:736/1349;max-height:92vh}
+.scene img{width:100%;height:100%;object-fit:cover;transition:filter .6s;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 55%,transparent 74%);mask-image:radial-gradient(ellipse at center,#000 55%,transparent 74%)}
+.globe{position:absolute;left:64%;top:49%;width:38%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;cursor:pointer;
+  background:radial-gradient(circle,#ffd58acc,#ff9a2e40 45%,transparent 70%);mix-blend-mode:screen;animation:flicker 4s infinite;transition:scale .4s}
+.globe:hover{scale:1.35}
+.fly{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px 3px #ffb34799;pointer-events:none;animation:float 7s ease-in-out infinite}
+.hint{position:absolute;bottom:6%;width:100%;text-align:center;font-size:13px;opacity:.6}
+
+/* Card */
+.card{width:min(360px,100%);padding:36px 30px;border:1px solid #a9815c55;border-radius:120px 18px 18px 18px;background:#242322;transition:translate .35s,box-shadow .35s}
+.card:hover{translate:0 -6px;box-shadow:-18px 20px 60px #ffa53a2e}
+h1{font:400 34px Georgia,serif;text-align:right}
+.sub{text-align:right;margin:6px 0 28px;color:#c9b79d;font-size:14px}
+label{display:block;font-size:14px;margin-bottom:6px}
+:is(input[type=email],input[type=password]){width:100%;padding:12px 4px;margin-bottom:18px;background:none;border:0;border-bottom:2px solid #a9815c66;color:var(--cream);font-size:16px;outline:0;transition:border-color .3s,padding .3s}
+:is(input[type=email],input[type=password]):hover{border-color:var(--bark)}
+:is(input[type=email],input[type=password]):focus{border-color:var(--amber);padding-left:10px}
+button{width:100%;padding:14px;border:0;border-radius:40px;font-size:16px;font-weight:700;color:#221708;cursor:pointer;
+  background:linear-gradient(110deg,#c98a4b,#ffc56e,#c98a4b);background-size:200%;transition:background-position .5s,box-shadow .3s,scale .2s}
+button:hover{background-position:100%;box-shadow:0 0 24px #ffb34788;scale:1.03}
+button:active{scale:.97}
+.links{display:flex;justify-content:space-between;margin-top:20px;font-size:14px}
+a{color:var(--amber);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s}
+a:hover{background-size:100% 1px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+
+/* Lamp on/off (no JavaScript) */
+#power{position:absolute;opacity:0}
+#power:focus-visible~main .globe{outline:2px solid var(--cream)}
+body:has(#power:not(:checked)){background:#0d0e10}
+#power:not(:checked)~main img{filter:brightness(.3) saturate(.4)}
+#power:not(:checked)~main .fly{opacity:0}
+#power:not(:checked)~main .globe{animation:none;opacity:.25}
+
+@keyframes flicker{0%,100%{opacity:.85}45%{opacity:1}50%{opacity:.6}55%{opacity:.95}}
+@keyframes float{50%{transform:translate(18px,-34px);opacity:.3}}
+
+/* Pull cord */
+.cord{position:absolute;left:64%;top:58.5%;width:44px;height:15%;translate:-50% 0;cursor:pointer;transform-origin:top;animation:sway 3.5s ease-in-out infinite;transition:height .25s}
+.cord::before{content:"";position:absolute;left:20px;top:0;bottom:24px;width:4px;background:repeating-linear-gradient(45deg,#d9b98c 0 3px,#8a6a45 3px 6px)}
+.cord::after{content:"";position:absolute;left:13px;bottom:0;width:18px;height:28px;border-radius:40% 40% 50% 50%;background:linear-gradient(90deg,#8a5a2b,#ffd08a,#8a5a2b);box-shadow:0 0 12px #ffb34788}
+.cord:hover{height:17%;animation-play-state:paused}
+.cord:active{height:21%}
+/* Toggle switch */
+.switch{position:fixed;top:18px;right:18px;z-index:2;display:flex;align-items:center;gap:10px;margin:0;cursor:pointer}
+.switch i{width:54px;height:30px;border-radius:30px;background:var(--amber);position:relative;transition:background .3s,box-shadow .3s}
+.switch i::after{content:"";position:absolute;top:3px;left:27px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .3s}
+.switch:hover i{box-shadow:0 0 16px #ffb347aa}
+.switch span::after{content:"Light on"}
+#power:not(:checked)~.switch i{background:#4a4a4a}
+#power:not(:checked)~.switch i::after{left:3px}
+#power:not(:checked)~.switch span::after{content:"Light off"}
+#power:focus-visible~.switch i{outline:2px solid var(--cream);outline-offset:3px}
+/* Login appears only when the light is on */
+.card{transition:opacity .6s,transform .6s,visibility .6s,translate .35s,box-shadow .35s}
+#power:not(:checked)~main .card{opacity:0;visibility:hidden;transform:translateX(40px) scale(.94)}
+@keyframes sway{0%,100%{rotate:3deg}50%{rotate:-3deg}}
+
+/* Colour themes */
+body:has(#blue:checked){--amber:#4cc9ff}
+body:has(#pink:checked){--amber:#ff5fa8}
+body:has(#green:checked){--amber:#5dffa0}
+body:has(#violet:checked){--amber:#b58cff}
+body:has(#power:checked){background:radial-gradient(circle at 15% 85%,#ff5fa826,transparent 40%),radial-gradient(circle at 90% 15%,#4cc9ff26,transparent 40%),radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--amber) 16%,transparent),transparent 60%),var(--night)}
+.globe{background:radial-gradient(circle,var(--amber),color-mix(in srgb,var(--amber) 45%,transparent) 45%,transparent 70%);mix-blend-mode:hard-light}
+.fly{box-shadow:0 0 10px 3px var(--amber)}
+.card{border-color:var(--amber)}
+.card:hover{box-shadow:-18px 20px 60px color-mix(in srgb,var(--amber) 30%,transparent),18px -10px 60px #4cc9ff22}
+form button:not(.sub){background:linear-gradient(110deg,var(--amber),#ffe9c4,var(--amber));background-size:200%}
+form button:not(.sub):hover{background-position:100%;box-shadow:0 0 26px var(--amber)}
+form .sub{display:block;margin:12px 0 18px;text-align:center;background:none;border:2px solid var(--amber);color:var(--cream);font-weight:400;box-shadow:0 0 12px color-mix(in srgb,var(--amber) 50%,transparent)}
+form .sub:hover{background:var(--amber);color:#1b1c1d;box-shadow:0 0 30px var(--amber)}
+.colors{display:flex;justify-content:center;gap:14px;margin-bottom:20px}
+.colors input{appearance:none;width:24px!important;height:24px;margin:0!important;padding:0!important;border:0!important;border-radius:50%;background:var(--c);cursor:pointer;transition:scale .2s,box-shadow .2s}
+.colors input:hover{scale:1.25;box-shadow:0 0 16px var(--c)}
+.colors input:checked{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 16px var(--c)}
+.colors input:focus-visible{outline:2px dashed #fff;outline-offset:4px}
+/* Hanging fairy lights */
+.lights{position:fixed;top:0;left:0;right:170px;display:flex;justify-content:space-around;pointer-events:none}
+.lights i{width:10px;height:14px;margin-top:22px;border-radius:50%;background:var(--c);box-shadow:0 0 16px 4px var(--c);position:relative;animation:blink 2.1s ease-in-out infinite}
+.lights i::before{content:"";position:absolute;left:4px;bottom:100%;width:1px;height:22px;background:#666}
+.lights i:nth-child(even){margin-top:40px}
+.lights i:nth-child(even)::before{height:40px}
+#power:not(:checked)~.lights i{opacity:.12;box-shadow:none;animation:none}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* Clear lamp photo: no light layers or fade on it */
+.scene img{-webkit-mask-image:none;mask-image:none;border-radius:18px}
+.globe,#power:not(:checked)~main .globe{background:none;animation:none;opacity:1}
+.globe:hover{scale:1}
+/* Arched heading that curves the heading only */
+h2.arch{margin-bottom:8px}
+.arch svg{display:block;width:100%;height:auto;overflow:visible}
+.arch text{font:400 25px Georgia,serif;fill:var(--cream);text-shadow:none}
+/* Name follows the top border of the card */
+.card{position:relative}
+h2.arch{height:84px;margin:0}
+.arch svg{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none}
+.arch text{font-size:28px}
+/* Bigger, zoomed lamp */
+main{max-width:1060px}
+.scene{width:min(500px,100%);aspect-ratio:560/1095;max-height:none}
+.globe{left:66.4%;top:44.3%;width:48%}
+.cord{left:66.4%;top:55.7%}
+/* Space around the name, colour dots below it */
+h2.arch{height:104px}
+.arch text{font-size:27px}
+.colors{width:max-content;margin:0 auto 22px;gap:18px;padding:12px 20px;border-radius:40px;background:#1b1c1d;border:1px solid var(--amber);box-shadow:0 0 16px color-mix(in srgb,var(--amber) 35%,transparent),inset 0 0 10px #0008}
